@@ -1,0 +1,71 @@
+{%- liquid
+  if block.settings.image != blank
+    assign promo_image = block.settings.image | image_url: width: 600
+  else
+    assign promo_image = block.settings.image_url
+  endif
+-%}
+<div
+  data-mm-promo
+  data-id="{{ block.id }}"
+  data-image="{{ promo_image | escape }}"
+  data-tag="{{ block.settings.tag | escape }}"
+  data-title="{{ block.settings.title | escape }}"
+  data-text="{{ block.settings.text | escape }}"
+  data-cta="{{ block.settings.cta | escape }}"
+  data-url="{{ block.settings.url | escape }}"
+  {{ block.shopify_attributes }}
+></div>
+
+{% schema %}
+{
+  "name": "Image card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Portrait works best (600 × 750 px)"
+    },
+    {
+      "type": "text",
+      "id": "image_url",
+      "label": "…or image URL",
+      "info": "Used when no image is picked above"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Featured"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image card"
+    }
+  ]
+}
+{% endschema %}

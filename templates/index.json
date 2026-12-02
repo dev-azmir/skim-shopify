@@ -1,0 +1,73 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-hero-1/1920/1080",
+            "tag": "Holiday Shop",
+            "heading": "Gifts that feel like a hug",
+            "text": "Ultra-soft loungewear, cozy sets and signature shapewear — wrapped and ready for the season.",
+            "position": "left",
+            "color": "light",
+            "button_label": "Shop gifts",
+            "button_link": "/collections/all",
+            "button_2_label": "Gift guide",
+            "button_2_link": "/collections/all"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-hero-2/1920/1080",
+            "tag": "New arrivals",
+            "heading": "The Fits Everybody collection",
+            "text": "Our best-selling fabric in new seasonal colors. Stretches to twice its size and fits like a second skin.",
+            "position": "center",
+            "color": "light",
+            "button_label": "Shop new",
+            "button_link": "/collections/all"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-hero-3/1920/1080",
+            "tag": "Best sellers",
+            "heading": "Sculpt, smooth & shape",
+            "text": "Shapewear engineered for every body, every day — in sizes XXS to 4X.",
+            "position": "right",
+            "color": "light",
+            "button_label": "Shop shapewear",
+            "button_link": "/collections/all"
+          }
+        },
+        "slide_4": {
+          "type": "slide",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-hero-4/1920/1080",
+            "tag": "Cyber Monday",
+            "heading": "Up to 50% off",
+            "text": "Limited-time savings on cotton, loungewear and more. While supplies last.",
+            "position": "left",
+            "color": "light",
+            "button_label": "Shop the sale",
+            "button_link": "/collections/all"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2", "slide_3", "slide_4"],
+      "settings": {
+        "label": "Featured collections",
+        "autoplay": true,
+        "speed": 6,
+        "show_arrows": true,
+        "height": "large",
+        "overlay": 35
+      }
+    }
+  },
+  "order": ["hero"]
+}

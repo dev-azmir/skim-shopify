@@ -1,0 +1,2172 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcementbar",
+      "settings": {
+        "announcement_text": "International Shopping Available",
+        "announcement_visibility": true
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_width": 120,
+        "logo_width_mobile": 100,
+        "sticky": true,
+        "header_height": 64,
+        "show_search": true,
+        "show_account": true,
+        "show_cart": true,
+        "color_bg": "#ffffff",
+        "color_text": "#1f1c1a",
+        "color_accent": "#8b5e4c",
+        "color_muted": "#8a8580",
+        "color_sale": "#b3261e",
+        "color_border": "#ece8e4",
+        "color_soft": "#f7f4f1",
+        "overlay_opacity": 32,
+        "nav_font_size": 14,
+        "nav_font_weight": "500",
+        "nav_uppercase": false,
+        "nav_gap": 18,
+        "panel_height": 420,
+        "max_depth": 8,
+        "show_promos": true,
+        "show_footer": true,
+        "menu_footer_text": "Free shipping over $75 · Free returns · Easy exchanges",
+        "view_all_label": "View all",
+        "all_label": "All",
+        "demo_menu": false,
+        "open_delay": 150,
+        "switch_delay": 350,
+        "close_delay": 450,
+        "sub_open_delay": 200,
+        "sub_close_delay": 350,
+        "drawer_title": "Menu",
+        "shop_all_label": "Shop all",
+        "drawer_show_account": true,
+        "drawer_signin_label": "Sign in",
+        "drawer_account_label": "My account",
+        "drawer_show_search": true,
+        "drawer_search_label": "Search"
+      }
+    },
+    "menu_cyber_monday": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Cyber Monday",
+        "url": "/collections/black-friday"
+      },
+      "blocks": {
+        "column_8": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Best of 30% Off",
+                "url": "/collections/black-friday",
+                "badge": "-30%"
+              }
+            },
+            "link_2": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Clothing",
+                "url": "/collections/clothing"
+              }
+            },
+            "link_3": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bras",
+                "url": "/collections/bras"
+              }
+            },
+            "link_4": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Underwear",
+                "url": "/collections/underwear"
+              }
+            },
+            "link_5": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Pajamas",
+                "url": "/collections/pajamas"
+              }
+            },
+            "link_6": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Mens",
+                "url": "/collections/menswear"
+              }
+            },
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Holiday Shop",
+                "url": "/collections/holiday-shop"
+              }
+            }
+          },
+          "block_order": [
+            "link_1",
+            "link_2",
+            "link_3",
+            "link_4",
+            "link_5",
+            "link_6",
+            "link_7"
+          ]
+        },
+        "card_9": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-cyber-1/600/750",
+            "tag": "Limited time",
+            "title": "30% Off Sitewide",
+            "text": "Our biggest savings of the year.",
+            "cta": "Shop the sale",
+            "url": "/collections/black-friday"
+          }
+        },
+        "card_10": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-cyber-2/600/750",
+            "tag": "Gift picks",
+            "title": "Cozy Gifts",
+            "text": "Soft, warm and ready to wrap.",
+            "cta": "Shop gifts",
+            "url": "/collections/cozy-gifts"
+          }
+        }
+      },
+      "block_order": [
+        "column_8",
+        "card_9",
+        "card_10"
+      ]
+    },
+    "menu_new": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "New",
+        "url": "/collections/new-arrivals"
+      },
+      "blocks": {
+        "column_4": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All New Arrivals",
+                "url": "/collections/new-arrivals",
+                "badge": "New"
+              }
+            },
+            "link_2": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Mens New Arrivals",
+                "url": "/collections/mens-new-arrivals"
+              }
+            },
+            "link_3": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Back In Stock",
+                "url": "/collections/back-in-stock"
+              }
+            }
+          },
+          "block_order": [
+            "link_1",
+            "link_2",
+            "link_3"
+          ]
+        },
+        "column_9": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Trending",
+            "url": ""
+          },
+          "blocks": {
+            "link_5": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "The Holiday Shop",
+                "url": "/collections/holiday-shop"
+              }
+            },
+            "link_6": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "The Cotton Shop",
+                "url": "/collections/cotton"
+              }
+            },
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "The Fleece Shop",
+                "url": "/collections/fleece-shop",
+                "badge": "Hot"
+              }
+            },
+            "link_8": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "The Outerwear Shop",
+                "url": "/collections/jackets-outerwear"
+              }
+            }
+          },
+          "block_order": [
+            "link_5",
+            "link_6",
+            "link_7",
+            "link_8"
+          ]
+        },
+        "column_16": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Color Spotlight",
+            "url": ""
+          },
+          "blocks": {
+            "link_10": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Merlot",
+                "url": "/collections/color-spotlight-red",
+                "show_swatch": true,
+                "swatch": "#6d1f2b"
+              }
+            },
+            "link_11": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Pink",
+                "url": "/collections/color-spotlight-pink",
+                "show_swatch": true,
+                "swatch": "#e8b4b8"
+              }
+            },
+            "link_12": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Espresso",
+                "url": "/collections/color-spotlight-espresso",
+                "show_swatch": true,
+                "swatch": "#4b3226"
+              }
+            },
+            "link_13": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Fog",
+                "url": "/collections/color-spotlight-fog",
+                "show_swatch": true,
+                "swatch": "#c9c5bd"
+              }
+            },
+            "link_14": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Currant",
+                "url": "/collections/color-spotlight-currant",
+                "show_swatch": true,
+                "swatch": "#5a1e3a"
+              }
+            },
+            "link_15": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Seasonal Prints",
+                "url": "/collections/seasonal-prints",
+                "show_swatch": true,
+                "swatch_css": "conic-gradient(#6d1f2b, #e8b4b8, #c9c5bd, #4b3226, #6d1f2b)"
+              }
+            }
+          },
+          "block_order": [
+            "link_10",
+            "link_11",
+            "link_12",
+            "link_13",
+            "link_14",
+            "link_15"
+          ]
+        },
+        "card_17": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-new-1/600/750",
+            "tag": "Just in",
+            "title": "Holiday Shop",
+            "text": "Gifts and festive pieces for everyone.",
+            "cta": "Shop now",
+            "url": "/collections/holiday-shop"
+          }
+        },
+        "card_18": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-new-2/600/750",
+            "tag": "Back in stock",
+            "title": "The Fleece Shop",
+            "text": "Brushed fleece in new seasonal shades.",
+            "cta": "Discover",
+            "url": "/collections/fleece-shop"
+          }
+        }
+      },
+      "block_order": [
+        "column_4",
+        "column_9",
+        "column_16",
+        "card_17",
+        "card_18"
+      ]
+    },
+    "menu_holiday_shop": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Holiday Shop",
+        "url": "/collections/holiday-shop"
+      },
+      "blocks": {
+        "column_3": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Holiday Shop",
+                "url": "/collections/holiday-shop"
+              }
+            },
+            "link_2": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Festive Prints",
+                "url": "/collections/seasonal-prints"
+              }
+            }
+          },
+          "block_order": [
+            "link_1",
+            "link_2"
+          ]
+        },
+        "column_9": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Gifts By Recipient",
+            "url": ""
+          },
+          "blocks": {
+            "link_4": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Gifts for Her",
+                "url": "/collections/gifts-for-her"
+              }
+            },
+            "link_5": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Gifts for Him",
+                "url": "/collections/gifts-for-him"
+              }
+            },
+            "link_6": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Gifts for Kids",
+                "url": "/collections/kids-outfits"
+              }
+            },
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Matching Family Pajamas",
+                "url": "/collections/gifts-for-the-family",
+                "badge": "Hot"
+              }
+            },
+            "link_8": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Cozy Gifts",
+                "url": "/collections/cozy-gifts"
+              }
+            }
+          },
+          "block_order": [
+            "link_4",
+            "link_5",
+            "link_6",
+            "link_7",
+            "link_8"
+          ]
+        },
+        "column_17": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Gifts By Category",
+            "url": ""
+          },
+          "blocks": {
+            "link_10": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Pajamas",
+                "url": "/collections/pajamas"
+              }
+            },
+            "link_11": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bras",
+                "url": "/collections/bras"
+              }
+            },
+            "link_12": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Matching Sets",
+                "url": "/collections/two-piece-sets"
+              }
+            },
+            "link_13": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Clothing",
+                "url": "/collections/clothing"
+              }
+            },
+            "link_14": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Underwear",
+                "url": "/collections/underwear"
+              }
+            },
+            "link_15": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Mens",
+                "url": "/collections/menswear"
+              }
+            },
+            "link_16": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Accessories",
+                "url": "/collections/accessories"
+              }
+            }
+          },
+          "block_order": [
+            "link_10",
+            "link_11",
+            "link_12",
+            "link_13",
+            "link_14",
+            "link_15",
+            "link_16"
+          ]
+        },
+        "card_18": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-holiday-1/600/750",
+            "tag": "New",
+            "title": "Lightweight Cotton",
+            "text": "Breathable everyday cotton in fresh colors.",
+            "cta": "Shop now",
+            "url": "/collections/lightweight-cotton"
+          }
+        },
+        "card_19": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-holiday-2/600/750",
+            "tag": "Gift guide",
+            "title": "Matching Pajamas",
+            "text": "Sets for the whole family.",
+            "cta": "Shop sets",
+            "url": "/collections/gifts-for-the-family"
+          }
+        }
+      },
+      "block_order": [
+        "column_3",
+        "column_9",
+        "column_17",
+        "card_18",
+        "card_19"
+      ]
+    },
+    "menu_best_sellers": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Best Sellers",
+        "url": "/collections/best-sellers"
+      },
+      "blocks": {
+        "column_2": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Best Sellers",
+                "url": "/collections/best-sellers"
+              }
+            }
+          },
+          "block_order": [
+            "link_1"
+          ]
+        },
+        "column_9": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Collections",
+            "url": ""
+          },
+          "blocks": {
+            "link_3": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Cotton Collections",
+                "url": "/collections/cotton"
+              }
+            },
+            "link_4": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Fits Everybody",
+                "url": "/collections/fits-everybody",
+                "badge": "Top"
+              }
+            },
+            "link_5": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Lace",
+                "url": "/collections/lace"
+              }
+            },
+            "link_6": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Body",
+                "url": "/collections/body"
+              }
+            },
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Soft Lounge",
+                "url": "/collections/soft-lounge"
+              }
+            },
+            "link_8": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Ultimate",
+                "url": "/collections/ultimate"
+              }
+            }
+          },
+          "block_order": [
+            "link_3",
+            "link_4",
+            "link_5",
+            "link_6",
+            "link_7",
+            "link_8"
+          ]
+        },
+        "card_10": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-best-1/600/750",
+            "tag": "Best seller",
+            "title": "Fits Everybody",
+            "text": "The fan favorite that moves with you.",
+            "cta": "Shop now",
+            "url": "/collections/fits-everybody"
+          }
+        },
+        "card_11": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-best-2/600/750",
+            "tag": "Cult classic",
+            "title": "Soft Lounge",
+            "text": "Ultra-soft pieces made for slow days.",
+            "cta": "Shop now",
+            "url": "/collections/soft-lounge"
+          }
+        }
+      },
+      "block_order": [
+        "column_2",
+        "column_9",
+        "card_10",
+        "card_11"
+      ]
+    },
+    "menu_clothing": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Clothing",
+        "url": "/collections/clothing"
+      },
+      "blocks": {
+        "column_4": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Clothing",
+                "url": "/collections/clothing"
+              }
+            },
+            "link_2": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Loungewear",
+                "url": "/collections/loungewear"
+              }
+            },
+            "link_3": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Fabric Guide",
+                "url": "/pages/fabric-guide"
+              }
+            }
+          },
+          "block_order": [
+            "link_1",
+            "link_2",
+            "link_3"
+          ]
+        },
+        "column_29": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Style",
+            "url": ""
+          },
+          "blocks": {
+            "link_5": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Activewear",
+                "url": "/collections/activewear"
+              }
+            },
+            "link_14": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bodysuits",
+                "url": "/collections/bodysuits"
+              },
+              "blocks": {
+                "link_6": {
+                  "type": "_mega-link",
+                  "settings": {
+                    "title": "Long Sleeve",
+                    "url": "/collections/long-sleeve-bodysuits"
+                  }
+                },
+                "link_7": {
+                  "type": "_mega-link",
+                  "settings": {
+                    "title": "Short Sleeve",
+                    "url": "/collections/short-sleeve-bodysuits"
+                  }
+                },
+                "link_13": {
+                  "type": "_mega-link",
+                  "settings": {
+                    "title": "Sleeveless",
+                    "url": "/collections/sleeveless-bodysuits"
+                  },
+                  "blocks": {
+                    "link_8": {
+                      "type": "_mega-link",
+                      "settings": {
+                        "title": "Tank",
+                        "url": "/collections/tank-bodysuits"
+                      }
+                    },
+                    "link_9": {
+                      "type": "_mega-link",
+                      "settings": {
+                        "title": "Strapless",
+                        "url": "/collections/strapless-bodysuits"
+                      }
+                    },
+                    "link_12": {
+                      "type": "_mega-link",
+                      "settings": {
+                        "title": "Thong",
+                        "url": "/collections/thong-bodysuits"
+                      },
+                      "blocks": {
+                        "link_10": {
+                          "type": "_mega-link",
+                          "settings": {
+                            "title": "Cotton",
+                            "url": "/collections/cotton-thong-bodysuits"
+                          }
+                        },
+                        "link_11": {
+                          "type": "_mega-link",
+                          "settings": {
+                            "title": "Sculpting",
+                            "url": "/collections/sculpting-thong-bodysuits"
+                          }
+                        }
+                      },
+                      "block_order": [
+                        "link_10",
+                        "link_11"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "link_8",
+                    "link_9",
+                    "link_12"
+                  ]
+                }
+              },
+              "block_order": [
+                "link_6",
+                "link_7",
+                "link_13"
+              ]
+            },
+            "link_15": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Capris",
+                "url": "/collections/capris"
+              }
+            },
+            "link_16": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Dresses",
+                "url": "/collections/slip-dresses",
+                "badge": "New"
+              }
+            },
+            "link_17": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Hoodies & Sweatshirts",
+                "url": "/collections/hoodies"
+              }
+            },
+            "link_18": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Jackets",
+                "url": "/collections/jackets-outerwear"
+              }
+            },
+            "link_19": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Leggings",
+                "url": "/collections/leggings"
+              }
+            },
+            "link_20": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Maternity",
+                "url": "/collections/maternity-wear"
+              }
+            },
+            "link_21": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Pants",
+                "url": "/collections/pants"
+              }
+            },
+            "link_22": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Pajamas",
+                "url": "/collections/pajamas"
+              }
+            },
+            "link_23": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Shorts",
+                "url": "/collections/shorts"
+              }
+            },
+            "link_24": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Skirts",
+                "url": "/collections/skirts"
+              }
+            },
+            "link_25": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Sweaters & Cardigans",
+                "url": "/collections/sweaters"
+              }
+            },
+            "link_26": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Sweatpants",
+                "url": "/collections/sweatpants"
+              }
+            },
+            "link_27": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Tees & Tanks",
+                "url": "/collections/tees-tanks"
+              }
+            },
+            "link_28": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Tops",
+                "url": "/collections/tops"
+              }
+            }
+          },
+          "block_order": [
+            "link_5",
+            "link_14",
+            "link_15",
+            "link_16",
+            "link_17",
+            "link_18",
+            "link_19",
+            "link_20",
+            "link_21",
+            "link_22",
+            "link_23",
+            "link_24",
+            "link_25",
+            "link_26",
+            "link_27",
+            "link_28"
+          ]
+        },
+        "column_33": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Featured",
+            "url": ""
+          },
+          "blocks": {
+            "link_30": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "The Cotton Shop",
+                "url": "/collections/cotton"
+              }
+            },
+            "link_31": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "The Fleece Shop",
+                "url": "/collections/fleece-shop"
+              }
+            },
+            "link_32": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Matching Sets",
+                "url": "/collections/two-piece-sets",
+                "badge": "Hot"
+              }
+            }
+          },
+          "block_order": [
+            "link_30",
+            "link_31",
+            "link_32"
+          ]
+        },
+        "card_34": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-clothing-1/600/750",
+            "tag": "Trending",
+            "title": "Matching Sets",
+            "text": "The sets you'll live in—your most effortless outfits start here.",
+            "cta": "Shop sets",
+            "url": "/collections/two-piece-sets"
+          }
+        },
+        "card_35": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-clothing-2/600/750",
+            "tag": "New",
+            "title": "Slip Dresses",
+            "text": "Smooth, sculpting and made to layer.",
+            "cta": "Shop dresses",
+            "url": "/collections/slip-dresses"
+          }
+        }
+      },
+      "block_order": [
+        "column_4",
+        "column_29",
+        "column_33",
+        "card_34",
+        "card_35"
+      ]
+    },
+    "menu_bras": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Bras",
+        "url": "/collections/bras"
+      },
+      "blocks": {
+        "column_5": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Bras",
+                "url": "/collections/bras"
+              }
+            },
+            "link_2": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Lingerie",
+                "url": "/collections/intimates"
+              }
+            },
+            "link_3": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "The Bra Guide",
+                "url": "/pages/bra-guide"
+              }
+            },
+            "link_4": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bra Size Calculator",
+                "url": "/pages/bra-calculator"
+              }
+            }
+          },
+          "block_order": [
+            "link_1",
+            "link_2",
+            "link_3",
+            "link_4"
+          ]
+        },
+        "column_17": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Style",
+            "url": ""
+          },
+          "blocks": {
+            "link_6": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Balconette",
+                "url": "/collections/balconette-bras"
+              }
+            },
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bralettes",
+                "url": "/collections/bralettes"
+              }
+            },
+            "link_8": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Demi",
+                "url": "/collections/demi-bras"
+              }
+            },
+            "link_9": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Full Coverage",
+                "url": "/collections/full-coverage-bras"
+              }
+            },
+            "link_10": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Maternity",
+                "url": "/collections/maternity-bras"
+              }
+            },
+            "link_11": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Plunge",
+                "url": "/collections/plunge-bras"
+              }
+            },
+            "link_12": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Push-Up",
+                "url": "/collections/push-up-bras",
+                "badge": "New"
+              }
+            },
+            "link_13": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Scoop",
+                "url": "/collections/scoop-bras"
+              }
+            },
+            "link_14": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Sports Bras",
+                "url": "/collections/sports-bras"
+              }
+            },
+            "link_15": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Strapless",
+                "url": "/collections/strapless-bras"
+              }
+            },
+            "link_16": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "T-shirt",
+                "url": "/collections/t-shirt-bras"
+              }
+            }
+          },
+          "block_order": [
+            "link_6",
+            "link_7",
+            "link_8",
+            "link_9",
+            "link_10",
+            "link_11",
+            "link_12",
+            "link_13",
+            "link_14",
+            "link_15",
+            "link_16"
+          ]
+        },
+        "column_22": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Collection",
+            "url": ""
+          },
+          "blocks": {
+            "link_18": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Fits Everybody",
+                "url": "/collections/fits-everybody"
+              }
+            },
+            "link_19": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Ultimate",
+                "url": "/collections/ultimate"
+              }
+            },
+            "link_20": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Lace",
+                "url": "/collections/lace"
+              }
+            },
+            "link_21": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Everyday Cotton",
+                "url": "/collections/everyday-cotton"
+              }
+            }
+          },
+          "block_order": [
+            "link_18",
+            "link_19",
+            "link_20",
+            "link_21"
+          ]
+        },
+        "card_23": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-bras-1/600/750",
+            "tag": "New",
+            "title": "Teardrop Push-Up",
+            "text": "Lift and shape with a barely-there feel.",
+            "cta": "Shop now",
+            "url": "/collections/push-up-bras"
+          }
+        },
+        "card_24": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-bras-2/600/750",
+            "tag": "Find your fit",
+            "title": "Bra Size Calculator",
+            "text": "Your perfect size in two minutes.",
+            "cta": "Start now",
+            "url": "/pages/bra-calculator"
+          }
+        }
+      },
+      "block_order": [
+        "column_5",
+        "column_17",
+        "column_22",
+        "card_23",
+        "card_24"
+      ]
+    },
+    "menu_underwear": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Underwear",
+        "url": "/collections/underwear"
+      },
+      "blocks": {
+        "column_5": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Underwear",
+                "url": "/collections/underwear"
+              }
+            },
+            "link_2": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bundle & Save",
+                "url": "/collections/bundle-and-save",
+                "badge": "Deal"
+              }
+            },
+            "link_3": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Underwear Packs",
+                "url": "/collections/panty-packs"
+              }
+            },
+            "link_4": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Lingerie",
+                "url": "/collections/intimates"
+              }
+            }
+          },
+          "block_order": [
+            "link_1",
+            "link_2",
+            "link_3",
+            "link_4"
+          ]
+        },
+        "column_15": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Style",
+            "url": ""
+          },
+          "blocks": {
+            "link_6": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bikini",
+                "url": "/collections/bikini-underwear"
+              }
+            },
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Boy Shorts",
+                "url": "/collections/boy-shorts"
+              }
+            },
+            "link_8": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Boxers",
+                "url": "/collections/boxers"
+              }
+            },
+            "link_9": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Briefs",
+                "url": "/collections/briefs"
+              }
+            },
+            "link_10": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Cheeky",
+                "url": "/collections/cheeky-underwear"
+              }
+            },
+            "link_11": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Hipsters",
+                "url": "/collections/hipsters"
+              }
+            },
+            "link_12": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Maternity",
+                "url": "/collections/maternity-underwear"
+              }
+            },
+            "link_13": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Period",
+                "url": "/collections/period-panties"
+              }
+            },
+            "link_14": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Thongs",
+                "url": "/collections/thongs"
+              }
+            }
+          },
+          "block_order": [
+            "link_6",
+            "link_7",
+            "link_8",
+            "link_9",
+            "link_10",
+            "link_11",
+            "link_12",
+            "link_13",
+            "link_14"
+          ]
+        },
+        "column_19": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Collection",
+            "url": ""
+          },
+          "blocks": {
+            "link_16": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Cotton",
+                "url": "/collections/cotton-underwear"
+              }
+            },
+            "link_17": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Fits Everybody",
+                "url": "/collections/fits-everybody"
+              }
+            },
+            "link_18": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Lace",
+                "url": "/collections/lace"
+              }
+            }
+          },
+          "block_order": [
+            "link_16",
+            "link_17",
+            "link_18"
+          ]
+        },
+        "card_20": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-under-1/600/750",
+            "tag": "Save more",
+            "title": "Bundle and Save",
+            "text": "Mix and match—save on every pack.",
+            "cta": "Build a bundle",
+            "url": "/collections/bundle-and-save"
+          }
+        },
+        "card_21": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-under-2/600/750",
+            "tag": "Everyday",
+            "title": "Cotton Essentials",
+            "text": "Soft, breathable and made to last.",
+            "cta": "Shop cotton",
+            "url": "/collections/cotton-underwear"
+          }
+        }
+      },
+      "block_order": [
+        "column_5",
+        "column_15",
+        "column_19",
+        "card_20",
+        "card_21"
+      ]
+    },
+    "menu_shapewear": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Shapewear",
+        "url": "/collections/shapewear"
+      },
+      "blocks": {
+        "column_3": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Shapewear",
+                "url": "/collections/shapewear"
+              }
+            },
+            "link_2": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "The Shapewear Guide",
+                "url": "/pages/shapewear-guide"
+              }
+            }
+          },
+          "block_order": [
+            "link_1",
+            "link_2"
+          ]
+        },
+        "column_9": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Style",
+            "url": ""
+          },
+          "blocks": {
+            "link_4": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Backless",
+                "url": "/collections/backless-shapewear"
+              }
+            },
+            "link_5": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bodysuits",
+                "url": "/collections/shapewear-bodysuits"
+              }
+            },
+            "link_6": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bralettes",
+                "url": "/collections/shapewear-bras"
+              }
+            },
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Shorts & Leggings",
+                "url": "/collections/shapewear-shorts"
+              }
+            },
+            "link_8": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Underwear",
+                "url": "/collections/shaping-underwear"
+              }
+            }
+          },
+          "block_order": [
+            "link_4",
+            "link_5",
+            "link_6",
+            "link_7",
+            "link_8"
+          ]
+        },
+        "column_14": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Compression Level",
+            "url": ""
+          },
+          "blocks": {
+            "link_10": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Light",
+                "url": "/collections/light-support"
+              }
+            },
+            "link_11": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Mid",
+                "url": "/collections/mid-support"
+              }
+            },
+            "link_12": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Strong",
+                "url": "/collections/strong-support"
+              }
+            },
+            "link_13": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Extra Strong",
+                "url": "/collections/extra-strong-support"
+              }
+            }
+          },
+          "block_order": [
+            "link_10",
+            "link_11",
+            "link_12",
+            "link_13"
+          ]
+        },
+        "card_15": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-shape-1/600/750",
+            "tag": "Signature",
+            "title": "Sculpting Bodysuits",
+            "text": "Smooth, sculpt and support from every angle.",
+            "cta": "Shop now",
+            "url": "/collections/shapewear-bodysuits"
+          }
+        },
+        "card_16": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-shape-2/600/750",
+            "tag": "Guide",
+            "title": "Find Your Level",
+            "text": "Light to extra strong—pick your hold.",
+            "cta": "Read the guide",
+            "url": "/pages/shapewear-guide"
+          }
+        }
+      },
+      "block_order": [
+        "column_3",
+        "column_9",
+        "column_14",
+        "card_15",
+        "card_16"
+      ]
+    },
+    "menu_mens": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Mens",
+        "url": "/collections/menswear"
+      },
+      "blocks": {
+        "column_6": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Mens",
+                "url": "/collections/menswear"
+              }
+            },
+            "link_2": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Mens New Arrivals",
+                "url": "/collections/mens-new-arrivals",
+                "badge": "New"
+              }
+            },
+            "link_3": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Mens Best Sellers",
+                "url": "/collections/mens-best-sellers"
+              }
+            },
+            "link_4": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Mens Packs",
+                "url": "/collections/mens-bundles"
+              }
+            },
+            "link_5": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Fabric Guide",
+                "url": "/pages/mens-fabric-guide"
+              }
+            }
+          },
+          "block_order": [
+            "link_1",
+            "link_2",
+            "link_3",
+            "link_4",
+            "link_5"
+          ]
+        },
+        "column_11": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Underwear",
+            "url": ""
+          },
+          "blocks": {
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Underwear",
+                "url": "/collections/mens-underwear"
+              }
+            },
+            "link_8": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Boxers",
+                "url": "/collections/mens-boxers"
+              }
+            },
+            "link_9": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Briefs",
+                "url": "/collections/mens-briefs"
+              }
+            },
+            "link_10": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Underwear Packs",
+                "url": "/collections/mens-underwear-packs"
+              }
+            }
+          },
+          "block_order": [
+            "link_7",
+            "link_8",
+            "link_9",
+            "link_10"
+          ]
+        },
+        "column_20": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Clothing",
+            "url": ""
+          },
+          "blocks": {
+            "link_12": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Accessories",
+                "url": "/collections/mens-accessories"
+              }
+            },
+            "link_13": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Hoodies & Sweatshirts",
+                "url": "/collections/mens-hoodies-sweatshirts"
+              }
+            },
+            "link_14": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Loungewear",
+                "url": "/collections/mens-loungewear"
+              }
+            },
+            "link_15": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Pajamas",
+                "url": "/collections/mens-pajamas"
+              }
+            },
+            "link_16": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Pants",
+                "url": "/collections/mens-pants"
+              }
+            },
+            "link_17": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Shorts",
+                "url": "/collections/mens-shorts"
+              }
+            },
+            "link_18": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Socks",
+                "url": "/collections/mens-socks"
+              }
+            },
+            "link_19": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "T-Shirts",
+                "url": "/collections/mens-tees-tanks"
+              }
+            }
+          },
+          "block_order": [
+            "link_12",
+            "link_13",
+            "link_14",
+            "link_15",
+            "link_16",
+            "link_17",
+            "link_18",
+            "link_19"
+          ]
+        },
+        "card_21": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-mens-1/600/750",
+            "tag": "Just in",
+            "title": "Mens New Arrivals",
+            "text": "The latest essentials for every day.",
+            "cta": "Shop now",
+            "url": "/collections/mens-new-arrivals"
+          }
+        },
+        "card_22": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-mens-2/600/750",
+            "tag": "Value",
+            "title": "Mens Packs",
+            "text": "Stock up on boxers and briefs.",
+            "cta": "Shop packs",
+            "url": "/collections/mens-bundles"
+          }
+        }
+      },
+      "block_order": [
+        "column_6",
+        "column_11",
+        "column_20",
+        "card_21",
+        "card_22"
+      ]
+    },
+    "menu_accessories": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Accessories",
+        "url": "/collections/accessories"
+      },
+      "blocks": {
+        "column_2": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Accessories",
+                "url": "/collections/accessories"
+              }
+            }
+          },
+          "block_order": [
+            "link_1"
+          ]
+        },
+        "column_9": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Type",
+            "url": ""
+          },
+          "blocks": {
+            "link_3": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Active Accessories",
+                "url": "/collections/active-accessories"
+              }
+            },
+            "link_4": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bags",
+                "url": "/collections/bags",
+                "badge": "New"
+              }
+            },
+            "link_5": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bag Charms & Keychains",
+                "url": "/collections/bag-charms-keychains"
+              }
+            },
+            "link_6": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Hair Accessories",
+                "url": "/collections/womens-hair-accessories"
+              }
+            },
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Shoes & Slippers",
+                "url": "/collections/slides-slippers"
+              }
+            },
+            "link_8": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Socks & Tights",
+                "url": "/collections/womens-socks-tights"
+              }
+            }
+          },
+          "block_order": [
+            "link_3",
+            "link_4",
+            "link_5",
+            "link_6",
+            "link_7",
+            "link_8"
+          ]
+        },
+        "card_10": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-acc-1/600/750",
+            "tag": "New",
+            "title": "The Bag Edit",
+            "text": "Everyday carry, elevated.",
+            "cta": "Shop bags",
+            "url": "/collections/bags"
+          }
+        },
+        "card_11": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-acc-2/600/750",
+            "tag": "Cozy",
+            "title": "Slides & Slippers",
+            "text": "Comfort from head to toe.",
+            "cta": "Shop now",
+            "url": "/collections/slides-slippers"
+          }
+        }
+      },
+      "block_order": [
+        "column_2",
+        "column_9",
+        "card_10",
+        "card_11"
+      ]
+    },
+    "menu_kids": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Kids",
+        "url": "/collections/kids-outfits"
+      },
+      "blocks": {
+        "column_3": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Kids",
+                "url": "/collections/kids-outfits"
+              }
+            },
+            "link_2": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Kids Matching Sets",
+                "url": "/collections/kids-matching-sets"
+              }
+            }
+          },
+          "block_order": [
+            "link_1",
+            "link_2"
+          ]
+        },
+        "column_8": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Style",
+            "url": ""
+          },
+          "blocks": {
+            "link_4": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Hoodies & Sweatshirts",
+                "url": "/collections/kids-hoodies-sweatshirts"
+              }
+            },
+            "link_5": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Pajamas",
+                "url": "/collections/kids-pajamas",
+                "badge": "Hot"
+              }
+            },
+            "link_6": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Pants",
+                "url": "/collections/kids-pants"
+              }
+            },
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "T-Shirts",
+                "url": "/collections/kids-tees"
+              }
+            }
+          },
+          "block_order": [
+            "link_4",
+            "link_5",
+            "link_6",
+            "link_7"
+          ]
+        },
+        "card_9": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-kids-1/600/750",
+            "tag": "Mini me",
+            "title": "Kids Collection",
+            "text": "Soft, cozy styles for the little ones.",
+            "cta": "Shop kids",
+            "url": "/collections/kids-outfits"
+          }
+        },
+        "card_10": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-kids-2/600/750",
+            "tag": "Family",
+            "title": "Matching Sets",
+            "text": "Twin with your favorite people.",
+            "cta": "Shop sets",
+            "url": "/collections/kids-matching-sets"
+          }
+        }
+      },
+      "block_order": [
+        "column_3",
+        "column_8",
+        "card_9",
+        "card_10"
+      ]
+    },
+    "menu_sale": {
+      "type": "mega-menu-item",
+      "settings": {
+        "title": "Sale",
+        "url": "/collections/sale"
+      },
+      "blocks": {
+        "column_2": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "primary",
+            "title": ""
+          },
+          "blocks": {
+            "link_1": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "All Sale",
+                "url": "/collections/sale",
+                "badge": "Up to 50%"
+              }
+            }
+          },
+          "block_order": [
+            "link_1"
+          ]
+        },
+        "column_13": {
+          "type": "_mega-column",
+          "settings": {
+            "style": "list",
+            "title": "Sale by Category",
+            "url": ""
+          },
+          "blocks": {
+            "link_3": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Accessories",
+                "url": "/collections/sale-accessories"
+              }
+            },
+            "link_4": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bottoms",
+                "url": "/collections/sale-bottoms"
+              }
+            },
+            "link_5": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Bras & Underwear",
+                "url": "/collections/sale-intimates"
+              }
+            },
+            "link_6": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Clothing",
+                "url": "/collections/sale-clothing"
+              }
+            },
+            "link_7": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Lingerie",
+                "url": "/collections/sale-lingerie"
+              }
+            },
+            "link_8": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Mens",
+                "url": "/collections/sale-mens"
+              }
+            },
+            "link_9": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Pajamas",
+                "url": "/collections/sale-sleep"
+              }
+            },
+            "link_10": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Shapewear",
+                "url": "/collections/sale-shapewear"
+              }
+            },
+            "link_11": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Swim",
+                "url": "/collections/sale-swim"
+              }
+            },
+            "link_12": {
+              "type": "_mega-link",
+              "settings": {
+                "title": "Tops",
+                "url": "/collections/sale-tops"
+              }
+            }
+          },
+          "block_order": [
+            "link_3",
+            "link_4",
+            "link_5",
+            "link_6",
+            "link_7",
+            "link_8",
+            "link_9",
+            "link_10",
+            "link_11",
+            "link_12"
+          ]
+        },
+        "card_14": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-sale-1/600/750",
+            "tag": "Final sale",
+            "title": "Up to 50% Off",
+            "text": "Last chance on seasonal favorites.",
+            "cta": "Shop sale",
+            "url": "/collections/sale"
+          }
+        },
+        "card_15": {
+          "type": "_mega-promo",
+          "settings": {
+            "image_url": "https://picsum.photos/seed/skim-sale-2/600/750",
+            "tag": "Deal",
+            "title": "Sale Clothing",
+            "text": "Loungewear and more, marked down.",
+            "cta": "Shop now",
+            "url": "/collections/sale-clothing"
+          }
+        }
+      },
+      "block_order": [
+        "column_2",
+        "column_13",
+        "card_14",
+        "card_15"
+      ]
+    }
+  },
+  "order": [
+    "announcement",
+    "header",
+    "menu_cyber_monday",
+    "menu_new",
+    "menu_holiday_shop",
+    "menu_best_sellers",
+    "menu_clothing",
+    "menu_bras",
+    "menu_underwear",
+    "menu_shapewear",
+    "menu_mens",
+    "menu_accessories",
+    "menu_kids",
+    "menu_sale"
+  ]
+}

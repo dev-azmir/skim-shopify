@@ -1,0 +1,68 @@
+<div
+  data-mm-link
+  data-id="{{ block.id }}"
+  data-title="{{ block.settings.title | escape }}"
+  data-url="{{ block.settings.url | escape }}"
+  data-badge="{{ block.settings.badge | escape }}"
+  data-swatch="{% if block.settings.show_swatch %}{{ block.settings.swatch_css | default: block.settings.swatch | escape }}{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {%- content_for 'blocks' -%}
+</div>
+
+{% schema %}
+{
+  "name": "Link",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "New link"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "info": "Small label like New or -30%. Words like sale, deal or % show in red."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swatch",
+      "label": "Show color swatch",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "swatch",
+      "label": "Swatch color",
+      "default": "#d9cfc5"
+    },
+    {
+      "type": "text",
+      "id": "swatch_css",
+      "label": "Custom swatch (optional)",
+      "info": "Any CSS background, e.g. a gradient. Overrides the swatch color."
+    },
+    {
+      "type": "paragraph",
+      "content": "Add Link blocks inside this link to make a sub-menu. Sub-menus open as an accordion."
+    }
+  ],
+  "blocks": [
+    { "type": "_mega-link" }
+  ],
+  "presets": [
+    {
+      "name": "Link",
+      "settings": { "title": "New link" }
+    }
+  ]
+}
+{% endschema %}

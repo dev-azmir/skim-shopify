@@ -1,0 +1,77 @@
+<div
+  hidden
+  data-mm-menu
+  data-id="{{ section.id }}"
+  data-title="{{ section.settings.title | escape }}"
+  data-url="{{ section.settings.url | default: '#' | escape }}"
+>
+  {%- content_for 'blocks' -%}
+</div>
+
+{% schema %}
+{
+  "name": "Mega menu item",
+  "tag": "div",
+  "class": "section-mega-menu-item",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "One top link in the header. Add Column blocks for links and Image card blocks for pictures. Every Link can hold its own sub-links."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "New menu"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Link"
+    }
+  ],
+  "blocks": [
+    { "type": "_mega-column" },
+    { "type": "_mega-promo" }
+  ],
+  "presets": [
+    {
+      "name": "Mega menu item",
+      "settings": {
+        "title": "New menu"
+      },
+      "blocks": [
+        {
+          "type": "_mega-column",
+          "settings": { "style": "primary" },
+          "blocks": [
+            { "type": "_mega-link", "settings": { "title": "New arrivals" } },
+            { "type": "_mega-link", "settings": { "title": "Best sellers" } }
+          ]
+        },
+        {
+          "type": "_mega-column",
+          "settings": { "style": "list", "title": "Shop by category" },
+          "blocks": [
+            {
+              "type": "_mega-link",
+              "settings": { "title": "Category" },
+              "blocks": [
+                { "type": "_mega-link", "settings": { "title": "Sub-category" } }
+              ]
+            },
+            { "type": "_mega-link", "settings": { "title": "Another category" } }
+          ]
+        },
+        {
+          "type": "_mega-promo",
+          "settings": { "title": "Featured", "text": "Describe this collection" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

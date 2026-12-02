@@ -1,58 +1,57 @@
-<script type="application/json" id="MegaMenuData">
-  {%- if section.blocks.size > 0 -%}
-    [
-    {%- for block in section.blocks -%}
-      {%- capture columns -%}
-        {%- for n in (1..4) -%}
-          {%- assign title_key = 'column_' | append: n | append: '_title' -%}
-          {%- assign links_key = 'column_' | append: n | append: '_links' -%}
-          {%- if block.settings[title_key] != blank or block.settings[links_key] != blank -%}
-            ,{"title":{{ block.settings[title_key] | json }},"linksText":{{ block.settings[links_key] | json }}}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endcapture -%}
-      {%- capture promos -%}
-        {%- for n in (1..2) -%}
-          {%- assign key = 'promo_' | append: n | append: '_' -%}
-          {%- assign image_key = key | append: 'image' -%}
-          {%- assign image_url_key = key | append: 'image_url' -%}
-          {%- assign tag_key = key | append: 'tag' -%}
-          {%- assign promo_title_key = key | append: 'title' -%}
-          {%- assign text_key = key | append: 'text' -%}
-          {%- assign cta_key = key | append: 'cta' -%}
-          {%- assign url_key = key | append: 'url' -%}
-          {%- if block.settings[image_key] != blank -%}
-            {%- assign promo_image = block.settings[image_key] | image_url: width: 600 -%}
-          {%- else -%}
-            {%- assign promo_image = block.settings[image_url_key] -%}
-          {%- endif -%}
-          {%- if block.settings[promo_title_key] != blank or promo_image != blank -%}
-            ,{"tag":{{ block.settings[tag_key] | json }},"title":{{ block.settings[promo_title_key] | json }},"text":{{ block.settings[text_key] | json }},"cta":{{ block.settings[cta_key] | json }},"url":{{ block.settings[url_key] | json }},"image":{{ promo_image | json }}}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endcapture -%}
-      {%- unless forloop.first -%},{%- endunless -%}
-      {
-        "id": {{ block.id | json }},
-        "title": {{ block.settings.title | json }},
-        "url": {{ block.settings.url | default: '#' | json }},
-        "primaryText": {{ block.settings.primary_links | json }},
-        "columns": [{{ columns | strip | remove_first: ',' }}],
-        "promos": [{{ promos | strip | remove_first: ',' }}]
-      }
-    {%- endfor -%}
-    ]
-  {%- else -%}
+{%- liquid
+  assign s = section.settings
+  if s.nav_uppercase
+    assign nav_case = 'uppercase'
+    assign nav_spacing = '0.08em'
+  else
+    assign nav_case = 'none'
+    assign nav_spacing = '0'
+  endif
+  assign overlay_alpha = s.overlay_opacity | divided_by: 100.0
+-%}
+
+{% style %}
+  :root {
+    --header-height: {{ s.header_height }}px;
+    --mm-bg: {{ s.color_bg }};
+    --mm-text: {{ s.color_text }};
+    --mm-brand: {{ s.color_accent }};
+    --mm-muted: {{ s.color_muted }};
+    --mm-sale: {{ s.color_sale }};
+    --mm-line: {{ s.color_border }};
+    --mm-soft: {{ s.color_soft }};
+    --mm-overlay: rgba(20, 16, 14, {{ overlay_alpha }});
+    --mm-nav-size: {{ s.nav_font_size }}px;
+    --mm-nav-weight: {{ s.nav_font_weight }};
+    --mm-nav-case: {{ nav_case }};
+    --mm-nav-spacing: {{ nav_spacing }};
+    --mm-nav-gap: {{ s.nav_gap }}px;
+    --mm-panel-max: {{ s.panel_height }}px;
+  }
+{% endstyle %}
+
+{%- if s.demo_menu -%}
+  <script type="application/json" id="MegaMenuData">
     {%- render 'mega-menu-data' -%}
-  {%- endif -%}
-</script>
+  </script>
+{%- endif -%}
 
 <header
   id="header"
-  class="site-header{% if section.settings.sticky %} site-header--sticky{% endif %}"
+  class="site-header{% if s.sticky %} site-header--sticky{% endif %}"
   data-mega-header
-  data-max-depth="{{ section.settings.max_depth }}"
-  data-footer-text="{{ section.settings.menu_footer_text | escape }}"
+  data-max-depth="{{ s.max_depth }}"
+  data-open-delay="{{ s.open_delay }}"
+  data-switch-delay="{{ s.switch_delay }}"
+  data-close-delay="{{ s.close_delay }}"
+  data-sub-open-delay="{{ s.sub_open_delay }}"
+  data-sub-close-delay="{{ s.sub_close_delay }}"
+  data-show-promos="{{ s.show_promos }}"
+  data-show-footer="{{ s.show_footer }}"
+  data-footer-text="{{ s.menu_footer_text | escape }}"
+  data-view-all-label="{{ s.view_all_label | escape }}"
+  data-all-label="{{ s.all_label | escape }}"
+  data-shop-all-label="{{ s.shop_all_label | escape }}"
 >
   <div class="container">
     <div class="site-header__wrapper">
@@ -69,13 +68,16 @@
 
       <div class="site-header__logo">
         <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
-          {%- if section.settings.logo != blank -%}
-            <span style="display:block;width:{{ section.settings.logo_width }}px;max-width:100%">
-              {{- section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'site-header__logo-img' -}}
-            </span>
-          {%- else -%}
-            {{- 'logo.svg' | inline_asset_content -}}
-          {%- endif -%}
+          <span
+            class="site-header__logo-box"
+            style="--logo-width: {{ s.logo_width }}px; --logo-width-mobile: {{ s.logo_width_mobile }}px;"
+          >
+            {%- if s.logo != blank -%}
+              {{- s.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'site-header__logo-img' -}}
+            {%- else -%}
+              {{- 'logo.svg' | inline_asset_content -}}
+            {%- endif -%}
+          </span>
         </a>
       </div>
 
@@ -84,20 +86,24 @@
       </nav>
 
       <div class="site-header__icons">
-        <a href="{{ routes.search_url }}" class="site-header__icon" aria-label="Search">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        </a>
-        {%- if shop.customer_accounts_enabled -%}
+        {%- if s.show_search -%}
+          <a href="{{ routes.search_url }}" class="site-header__icon" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if s.show_account and shop.customer_accounts_enabled -%}
           <a href="{{ routes.account_url }}" class="site-header__icon site-header__icon--account" aria-label="Account">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
           </a>
         {%- endif -%}
-        <a href="{{ routes.cart_url }}" class="site-header__icon site-header__cart" aria-label="Cart ({{ cart.item_count }})">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-          {%- if cart.item_count > 0 -%}
-            <span class="site-header__cart-count">{{ cart.item_count }}</span>
-          {%- endif -%}
-        </a>
+        {%- if s.show_cart -%}
+          <a href="{{ routes.cart_url }}" class="site-header__icon site-header__cart" aria-label="Cart ({{ cart.item_count }})">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            {%- if cart.item_count > 0 -%}
+              <span class="site-header__cart-count">{{ cart.item_count }}</span>
+            {%- endif -%}
+          </a>
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -107,9 +113,9 @@
 
 <div class="mobile-drawer" id="MobileDrawer" aria-hidden="true" data-drawer>
   <div class="mobile-drawer__backdrop" data-drawer-close></div>
-  <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ s.drawer_title | escape }}">
     <div class="mobile-drawer__header">
-      <span class="mobile-drawer__title">Menu</span>
+      <span class="mobile-drawer__title">{{ s.drawer_title | escape }}</span>
       <button type="button" class="site-header__icon" aria-label="Close menu" data-drawer-close>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -117,41 +123,30 @@
 
     <div class="mm-columns mm-columns--drawer" data-mm-drawer></div>
 
-    <div class="mobile-drawer__footer">
-      {%- if shop.customer_accounts_enabled -%}
-        <a href="{{ routes.account_url }}">{% if customer %}My account{% else %}Sign in{% endif %}</a>
-      {%- endif -%}
-      <a href="{{ routes.search_url }}">Search</a>
-    </div>
+    {%- if s.drawer_show_account or s.drawer_show_search -%}
+      <div class="mobile-drawer__footer">
+        {%- if s.drawer_show_account and shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}">{% if customer %}{{ s.drawer_account_label | escape }}{% else %}{{ s.drawer_signin_label | escape }}{% endif %}</a>
+        {%- endif -%}
+        {%- if s.drawer_show_search -%}
+          <a href="{{ routes.search_url }}">{{ s.drawer_search_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </div>
 
 {% schema %}
 {
   "name": "Header",
+  "class": "section-header",
+  "enabled_on": {
+    "groups": ["header"]
+  },
   "settings": [
     {
-      "type": "header",
-      "content": "Mega menu"
-    },
-    {
       "type": "paragraph",
-      "content": "Add one \"Menu item\" block per top link. If there are no blocks, the menu from snippets/mega-menu-data.liquid is used."
-    },
-    {
-      "type": "range",
-      "id": "max_depth",
-      "label": "Maximum menu depth",
-      "min": 2,
-      "max": 10,
-      "step": 1,
-      "default": 8
-    },
-    {
-      "type": "text",
-      "id": "menu_footer_text",
-      "label": "Mega menu footer text",
-      "default": "Free shipping over $75 · Free returns · Easy exchanges"
+      "content": "Menu links are separate \"Mega menu item\" sections in this header group. Use \"Add section\" below the header to add a new top link."
     },
     {
       "type": "header",
@@ -166,7 +161,7 @@
     {
       "type": "range",
       "id": "logo_width",
-      "label": "Logo width",
+      "label": "Logo width (desktop)",
       "min": 60,
       "max": 300,
       "step": 10,
@@ -174,183 +169,312 @@
       "default": 120
     },
     {
+      "type": "range",
+      "id": "logo_width_mobile",
+      "label": "Logo width (mobile)",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
       "type": "checkbox",
       "id": "sticky",
       "label": "Sticky header",
       "default": true
-    }
-  ],
-  "blocks": [
+    },
     {
-      "type": "menu",
-      "name": "Menu item",
-      "settings": [
-        {
-          "type": "header",
-          "content": "Top link"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Title",
-          "default": "New menu"
-        },
-        {
-          "type": "url",
-          "id": "url",
-          "label": "Link"
-        },
-        {
-          "type": "textarea",
-          "id": "primary_links",
-          "label": "Big links (left column)",
-          "info": "One link per line: Title | /url | Badge | #color. Start a line with - to make it a sub-menu of the line above (-- for deeper, and so on)."
-        },
-        {
-          "type": "header",
-          "content": "Column 1"
-        },
-        {
-          "type": "text",
-          "id": "column_1_title",
-          "label": "Heading"
-        },
-        {
-          "type": "textarea",
-          "id": "column_1_links",
-          "label": "Links",
-          "info": "One link per line: Title | /url | Badge | #color. Start a line with - to make it a sub-menu of the line above (-- for deeper, and so on)."
-        },
-        {
-          "type": "header",
-          "content": "Column 2"
-        },
-        {
-          "type": "text",
-          "id": "column_2_title",
-          "label": "Heading"
-        },
-        {
-          "type": "textarea",
-          "id": "column_2_links",
-          "label": "Links",
-          "info": "One link per line: Title | /url | Badge | #color. Start a line with - to make it a sub-menu of the line above (-- for deeper, and so on)."
-        },
-        {
-          "type": "header",
-          "content": "Column 3"
-        },
-        {
-          "type": "text",
-          "id": "column_3_title",
-          "label": "Heading"
-        },
-        {
-          "type": "textarea",
-          "id": "column_3_links",
-          "label": "Links",
-          "info": "One link per line: Title | /url | Badge | #color. Start a line with - to make it a sub-menu of the line above (-- for deeper, and so on)."
-        },
-        {
-          "type": "header",
-          "content": "Column 4"
-        },
-        {
-          "type": "text",
-          "id": "column_4_title",
-          "label": "Heading"
-        },
-        {
-          "type": "textarea",
-          "id": "column_4_links",
-          "label": "Links",
-          "info": "One link per line: Title | /url | Badge | #color. Start a line with - to make it a sub-menu of the line above (-- for deeper, and so on)."
-        },
-        {
-          "type": "header",
-          "content": "Image card 1"
-        },
-        {
-          "type": "image_picker",
-          "id": "promo_1_image",
-          "label": "Image"
-        },
-        {
-          "type": "text",
-          "id": "promo_1_image_url",
-          "label": "…or image URL",
-          "info": "Used when no image is picked above"
-        },
-        {
-          "type": "text",
-          "id": "promo_1_tag",
-          "label": "Tag"
-        },
-        {
-          "type": "text",
-          "id": "promo_1_title",
-          "label": "Title"
-        },
-        {
-          "type": "text",
-          "id": "promo_1_text",
-          "label": "Text"
-        },
-        {
-          "type": "text",
-          "id": "promo_1_cta",
-          "label": "Button text",
-          "default": "Shop now"
-        },
-        {
-          "type": "url",
-          "id": "promo_1_url",
-          "label": "Link"
-        },
-        {
-          "type": "header",
-          "content": "Image card 2"
-        },
-        {
-          "type": "image_picker",
-          "id": "promo_2_image",
-          "label": "Image"
-        },
-        {
-          "type": "text",
-          "id": "promo_2_image_url",
-          "label": "…or image URL",
-          "info": "Used when no image is picked above"
-        },
-        {
-          "type": "text",
-          "id": "promo_2_tag",
-          "label": "Tag"
-        },
-        {
-          "type": "text",
-          "id": "promo_2_title",
-          "label": "Title"
-        },
-        {
-          "type": "text",
-          "id": "promo_2_text",
-          "label": "Text"
-        },
-        {
-          "type": "text",
-          "id": "promo_2_cta",
-          "label": "Button text",
-          "default": "Shop now"
-        },
-        {
-          "type": "url",
-          "id": "promo_2_url",
-          "label": "Link"
-        }
-      ]
+      "type": "range",
+      "id": "header_height",
+      "label": "Header height",
+      "min": 48,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show cart icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#1f1c1a"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Accent (hover, cart count)",
+      "default": "#8b5e4c"
+    },
+    {
+      "type": "color",
+      "id": "color_muted",
+      "label": "Column headings",
+      "default": "#8a8580"
+    },
+    {
+      "type": "color",
+      "id": "color_sale",
+      "label": "Sale badge",
+      "default": "#b3261e"
+    },
+    {
+      "type": "color",
+      "id": "color_border",
+      "label": "Lines and borders",
+      "default": "#ece8e4"
+    },
+    {
+      "type": "color",
+      "id": "color_soft",
+      "label": "Soft background (footer strip, hovers)",
+      "default": "#f7f4f1"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Page dim when menu is open",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "%",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Top menu text"
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size",
+      "label": "Font size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "nav_font_weight",
+      "label": "Font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_uppercase",
+      "label": "Uppercase",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "nav_gap",
+      "label": "Space between links",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Mega menu panel"
+    },
+    {
+      "type": "range",
+      "id": "panel_height",
+      "label": "Maximum panel height",
+      "info": "Longer columns scroll inside the panel",
+      "min": 240,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "default": 420
+    },
+    {
+      "type": "range",
+      "id": "max_depth",
+      "label": "Maximum sub-menu depth",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_promos",
+      "label": "Show image cards",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_footer",
+      "label": "Show footer strip",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "menu_footer_text",
+      "label": "Footer strip text",
+      "default": "Free shipping over $75 · Free returns · Easy exchanges"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "\"View all\" label",
+      "default": "View all"
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "Sub-menu \"All\" label",
+      "default": "All"
+    },
+    {
+      "type": "checkbox",
+      "id": "demo_menu",
+      "label": "Use demo menu when no menu items exist",
+      "info": "Shows the menu from snippets/mega-menu-data.liquid if this group has no \"Mega menu item\" sections",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Hover timing"
+    },
+    {
+      "type": "range",
+      "id": "open_delay",
+      "label": "Open delay",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "switch_delay",
+      "label": "Switch delay (moving to another menu)",
+      "min": 0,
+      "max": 1500,
+      "step": 50,
+      "unit": "ms",
+      "default": 350
+    },
+    {
+      "type": "range",
+      "id": "close_delay",
+      "label": "Close delay",
+      "min": 0,
+      "max": 1500,
+      "step": 50,
+      "unit": "ms",
+      "default": 450
+    },
+    {
+      "type": "range",
+      "id": "sub_open_delay",
+      "label": "Sub-menu open delay",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "sub_close_delay",
+      "label": "Sub-menu close delay",
+      "min": 0,
+      "max": 1500,
+      "step": 50,
+      "unit": "ms",
+      "default": 350
+    },
+    {
+      "type": "header",
+      "content": "Mobile drawer"
+    },
+    {
+      "type": "text",
+      "id": "drawer_title",
+      "label": "Title",
+      "default": "Menu"
+    },
+    {
+      "type": "text",
+      "id": "shop_all_label",
+      "label": "\"Shop all\" label",
+      "default": "Shop all"
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_show_account",
+      "label": "Show account link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "drawer_signin_label",
+      "label": "Sign in label",
+      "default": "Sign in"
+    },
+    {
+      "type": "text",
+      "id": "drawer_account_label",
+      "label": "My account label",
+      "default": "My account"
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_show_search",
+      "label": "Show search link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "drawer_search_label",
+      "label": "Search label",
+      "default": "Search"
     }
-  ],
-  "max_blocks": 30
+  ]
 }
 {% endschema %}

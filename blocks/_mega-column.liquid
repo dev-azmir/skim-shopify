@@ -1,0 +1,52 @@
+<div
+  data-mm-col
+  data-id="{{ block.id }}"
+  data-style="{{ block.settings.style }}"
+  data-title="{{ block.settings.title | escape }}"
+  data-url="{{ block.settings.url | escape }}"
+  {{ block.shopify_attributes }}
+>
+  {%- content_for 'blocks' -%}
+</div>
+
+{% schema %}
+{
+  "name": "Column",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "list", "label": "Heading with links" },
+        { "value": "primary", "label": "Big links (left side)" }
+      ],
+      "default": "list"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "info": "Not shown for big links"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Heading link"
+    }
+  ],
+  "blocks": [
+    { "type": "_mega-link" }
+  ],
+  "presets": [
+    {
+      "name": "Column",
+      "settings": { "title": "New column" },
+      "blocks": [
+        { "type": "_mega-link", "settings": { "title": "New link" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

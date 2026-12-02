@@ -3,12 +3,42 @@
 
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-  const OPEN_DELAY = 150;
-  const SWITCH_DELAY = 350;
-  const CLOSE_DELAY = 450;
-  const ACCORDION_DELAY = 200;
-  const ACCORDION_CLOSE_DELAY = 350;
   const ACCORDION_ANIMATION = 380;
+
+  const config = {
+    openDelay: 150,
+    switchDelay: 350,
+    closeDelay: 450,
+    subOpenDelay: 200,
+    subCloseDelay: 350,
+    maxDepth: 8,
+    footerText: "",
+    showFooter: true,
+    showPromos: true,
+    viewAllLabel: "View all",
+    allLabel: "All",
+    shopAllLabel: "Shop all",
+  };
+
+  function readConfig(header) {
+    const d = header.dataset;
+    const num = function (value, fallback) {
+      const n = parseInt(value, 10);
+      return isNaN(n) ? fallback : n;
+    };
+    config.openDelay = num(d.openDelay, 150);
+    config.switchDelay = num(d.switchDelay, 350);
+    config.closeDelay = num(d.closeDelay, 450);
+    config.subOpenDelay = num(d.subOpenDelay, 200);
+    config.subCloseDelay = num(d.subCloseDelay, 350);
+    config.maxDepth = num(d.maxDepth, 8);
+    config.footerText = d.footerText || "";
+    config.showFooter = d.showFooter !== "false";
+    config.showPromos = d.showPromos !== "false";
+    config.viewAllLabel = d.viewAllLabel || "View all";
+    config.allLabel = d.allLabel || "All";
+    config.shopAllLabel = d.shopAllLabel || "Shop all";
+  }
 
   function el(tag, attrs, ...kids) {
     const node = document.createElement(tag);
@@ -51,6 +81,7 @@
   }
 
   function promosOf(item) {
+    if (!config.showPromos) return [];
     if (Array.isArray(item.promos)) return item.promos;
     return item.promo ? [item.promo] : [];
   }
@@ -112,6 +143,7 @@
           {
             class:
               "mega-list__item" + (parent ? " mega-list__item--parent" : ""),
+            "data-node-id": link.id,
           },
           el(
             "a",
@@ -138,7 +170,7 @@
                 el("a", {
                   href: href(link.url),
                   class: "mega-acc__all",
-                  text: "All " + link.title,
+                  text: config.allLabel + " " + link.title,
                 }),
                 buildList(link.children, level + 1, maxDepth),
               ),
@@ -148,7 +180,7 @@
     );
   }
 
-  function buildPanel(item, id, maxDepth, footerText) {
+  function buildPanel(item, id, maxDepth) {
     const primary = item.primary || [];
     const columns = item.columns || [];
     const promos = promosOf(item);
@@ -171,11 +203,12 @@
                 class: "mega-menu__col mega-menu__col--primary",
                 role: "list",
                 style: "--i:" + i++,
+                "data-node-id": item.primaryId,
               },
               primary.map(function (link) {
                 return el(
                   "li",
-                  {},
+                  { "data-node-id": link.id },
                   el(
                     "a",
                     { href: href(link.url), class: "mega-menu__primary-link" },
@@ -193,7 +226,11 @@
           columns.map(function (col) {
             return el(
               "div",
-              { class: "mega-menu__col", style: "--i:" + i++ },
+              {
+                class: "mega-menu__col",
+                style: "--i:" + i++,
+                "data-node-id": col.id,
+              },
               col.url
                 ? el("a", {
                     href: href(col.url),
@@ -216,26 +253,31 @@
           ),
       ),
 
-      el(
-        "div",
-        { class: "mega-menu__footer" },
+      config.showFooter &&
         el(
           "div",
-          { class: "container mega-menu__footer-inner" },
+          { class: "mega-menu__footer" },
           el(
-            "a",
-            { href: href(item.url), class: "mega-menu__all" },
-            "View all " + item.title,
-            el("span", { class: "mm-arrow", "aria-hidden": "true", text: "→" }),
+            "div",
+            { class: "container mega-menu__footer-inner" },
+            el(
+              "a",
+              { href: href(item.url), class: "mega-menu__all" },
+              config.viewAllLabel + " " + item.title,
+              el("span", {
+                class: "mm-arrow",
+                "aria-hidden": "true",
+                text: "→",
+              }),
+            ),
+            config.footerText &&
+              el("span", { class: "mega-menu__perks", text: config.footerText }),
           ),
-          footerText &&
-            el("span", { class: "mega-menu__perks", text: footerText }),
         ),
-      ),
     );
   }
 
-  function buildDesktop(list, data, maxDepth, footerText) {
+  function buildDesktop(list, data, maxDepth) {
     const here = location.pathname.replace(/\/$/, "");
 
     data.forEach(function (item, i) {
@@ -252,7 +294,7 @@
           {
             class: "mega-nav__item",
             "data-mega-item": hasPanel ? true : null,
-            "data-block-id": item.id,
+            "data-menu-id": item.id,
           },
           el("a", {
             href: href(item.url),
@@ -262,7 +304,7 @@
             "aria-controls": hasPanel ? id : null,
             text: item.title,
           }),
-          hasPanel && buildPanel(item, id, maxDepth, footerText),
+          hasPanel && buildPanel(item, id, maxDepth),
         ),
       );
     });
@@ -323,7 +365,7 @@
           el("a", {
             href: href(parent.url),
             class: "mm-col__all",
-            text: "Shop all " + parent.title,
+            text: config.shopAllLabel + " " + parent.title,
           }),
         ),
       parent &&
@@ -389,58 +431,82 @@
     });
   }
 
-  function parseLinks(text) {
-    const rootList = [];
-    const stack = [{ depth: -1, list: rootList }];
-    String(text || "")
-      .split(/\r?\n/)
-      .forEach(function (line) {
-        const match = line.match(/^\s*(-*)\s*(.*)$/);
-        const body = match[2].trim();
-        if (!body) return;
-        const depth = match[1].length;
-        const parts = body.split("|").map(function (part) {
-          return part.trim();
-        });
-        const link = { title: parts[0], url: parts[1] || "#" };
-        if (parts[2]) link.badge = parts[2];
-        if (parts[3]) link.swatch = parts[3];
+  const NODE = "[data-mm-menu], [data-mm-col], [data-mm-link]";
 
-        while (stack[stack.length - 1].depth >= depth) stack.pop();
-        const parent = stack[stack.length - 1];
-        const list = parent.link
-          ? (parent.link.children = parent.link.children || [])
-          : parent.list;
-        list.push(link);
-        stack.push({ depth: depth, link: link });
-      });
-    return rootList;
+  function kids(parent, selector) {
+    return Array.from(parent.querySelectorAll(selector)).filter(function (node) {
+      return node.parentElement.closest(NODE) === parent;
+    });
   }
 
-  function normalizeItem(item) {
-    return {
-      id: item.id || null,
-      title: item.title || "",
-      url: item.url || "#",
-      primary: item.primary || parseLinks(item.primaryText),
-      columns: (item.columns || []).map(function (col) {
-        return {
-          title: col.title || "",
-          url: col.url || null,
-          links: col.links || parseLinks(col.linksText),
-        };
-      }),
-      promos: promosOf(item).filter(function (promo) {
-        return promo && (promo.title || promo.image);
-      }),
+  function readLinks(parent) {
+    return kids(parent, "[data-mm-link]")
+      .map(function (node) {
+        const d = node.dataset;
+        const link = { id: d.id, title: d.title || "", url: d.url || "#" };
+        if (d.badge) link.badge = d.badge;
+        if (d.swatch) link.swatch = d.swatch;
+        const children = readLinks(node);
+        if (children.length) link.children = children;
+        return link;
+      })
+      .filter(function (link) {
+        return link.title;
+      });
+  }
+
+  function readMenu(section) {
+    const d = section.dataset;
+    const item = {
+      id: d.id,
+      title: d.title || "",
+      url: d.url || "#",
+      primary: [],
+      primaryId: null,
+      columns: [],
+      promos: [],
     };
+    kids(section, "[data-mm-col]").forEach(function (col) {
+      const links = readLinks(col);
+      if (col.dataset.style === "primary") {
+        item.primary = item.primary.concat(links);
+        item.primaryId = item.primaryId || col.dataset.id;
+      } else {
+        item.columns.push({
+          id: col.dataset.id,
+          title: col.dataset.title || "",
+          url: col.dataset.url || null,
+          links: links,
+        });
+      }
+    });
+    section.querySelectorAll("[data-mm-promo]").forEach(function (node) {
+      const p = node.dataset;
+      if (!p.title && !p.image) return;
+      item.promos.push({
+        id: p.id,
+        tag: p.tag,
+        title: p.title,
+        text: p.text,
+        cta: p.cta,
+        url: p.url,
+        image: p.image,
+      });
+    });
+    return item;
   }
 
   function readData() {
+    const sections = Array.from(document.querySelectorAll("[data-mm-menu]"));
+    if (sections.length) {
+      return sections.map(readMenu).filter(function (item) {
+        return item.title;
+      });
+    }
     const script = document.getElementById("MegaMenuData");
     if (!script) return null;
     try {
-      return JSON.parse(script.textContent).map(normalizeItem);
+      return JSON.parse(script.textContent);
     } catch (err) {
       console.error("[MegaMenu] Invalid menu data:", err.message);
       return null;
@@ -513,7 +579,7 @@
         clearTimeout(openTimer);
         openTimer = setTimeout(function () {
           openOnly(li);
-        }, ACCORDION_DELAY);
+        }, config.subOpenDelay);
       });
       link.addEventListener("mouseleave", function () {
         clearTimeout(openTimer);
@@ -528,7 +594,7 @@
         if (!li.classList.contains("is-open")) return;
         li._closeTimer = setTimeout(function () {
           setOpen(li, false);
-        }, ACCORDION_CLOSE_DELAY);
+        }, config.subCloseDelay);
       });
 
       link.addEventListener("click", function (event) {
@@ -587,11 +653,37 @@
         columns.forEach(function (col) {
           col.scrollTop = 0;
         });
+        panel.querySelectorAll(".is-editor-target").forEach(function (node) {
+          node.classList.remove("is-editor-target");
+        });
+      },
+      reveal: function (id) {
+        const node = panel.querySelector('[data-node-id="' + id + '"]');
+        panel.querySelectorAll(".is-editor-target").forEach(function (n) {
+          n.classList.remove("is-editor-target");
+        });
+        if (!node) return;
+        const chain = [];
+        let li = node.closest(".mega-list__item");
+        while (li) {
+          if (li.classList.contains("mega-list__item--parent")) chain.unshift(li);
+          li = li.parentElement.closest(".mega-list__item");
+        }
+        chain.forEach(openOnly);
+        node.classList.add("is-editor-target");
+        setTimeout(function () {
+          const col = node.closest(".mega-menu__col");
+          if (!col || col === node) return;
+          const box = col.getBoundingClientRect();
+          const row = node.getBoundingClientRect();
+          col.scrollTop += row.top - box.top - box.height / 3;
+          updateFade(col);
+        }, ACCORDION_ANIMATION);
       },
     };
   }
 
-  function initMegaMenu(header) {
+  function initMegaMenu(header, signal) {
     const items = Array.from(header.querySelectorAll("[data-mega-item]"));
     const overlay = header.querySelector("[data-mega-overlay]");
     let current = null;
@@ -641,14 +733,14 @@
           function () {
             open(item);
           },
-          current ? SWITCH_DELAY : OPEN_DELAY,
+          current ? config.switchDelay : config.openDelay,
         );
       });
 
       item.addEventListener("mouseleave", function () {
         if (!canHover.matches) return;
         clearTimeout(openTimer);
-        closeTimer = setTimeout(close, CLOSE_DELAY);
+        closeTimer = setTimeout(close, config.closeDelay);
       });
 
       link.addEventListener("click", function (event) {
@@ -676,27 +768,46 @@
       });
     });
 
-    if (overlay) overlay.addEventListener("click", close);
+    if (overlay) overlay.addEventListener("click", close, { signal });
 
-    document.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape" || !current) return;
-      const link = current.querySelector(".mega-nav__link");
-      close();
-      link.focus();
-    });
+    document.addEventListener(
+      "keydown",
+      function (event) {
+        if (event.key !== "Escape" || !current) return;
+        const link = current.querySelector(".mega-nav__link");
+        close();
+        link.focus();
+      },
+      { signal },
+    );
 
-    document.addEventListener("click", function (event) {
-      if (current && !header.contains(event.target)) close();
-    });
+    document.addEventListener(
+      "click",
+      function (event) {
+        if (current && !header.contains(event.target)) close();
+      },
+      { signal },
+    );
 
-    document.addEventListener("shopify:block:select", function (event) {
-      const id = event.detail && event.detail.blockId;
-      const item = items.find(function (it) {
-        return it.dataset.blockId === id;
+    function find(menuId) {
+      return items.find(function (it) {
+        return it.dataset.menuId === menuId;
       });
-      if (item) open(item);
-    });
-    document.addEventListener("shopify:block:deselect", close);
+    }
+
+    return {
+      currentId: function () {
+        return current ? current.dataset.menuId : null;
+      },
+      openMenu: function (menuId, nodeId) {
+        const item = find(menuId);
+        if (!item) return;
+        clearTimeout(closeTimer);
+        open(item);
+        if (nodeId && item._accordions) item._accordions.reveal(nodeId);
+      },
+      close: close,
+    };
   }
 
   function initDrill(container) {
@@ -747,7 +858,7 @@
     };
   }
 
-  function initDrawer(drawer, toggle, drill) {
+  function initDrawer(drawer, toggle, drill, signal) {
     function openDrawer() {
       drawer.classList.add("is-open");
       drawer.setAttribute("aria-hidden", "false");
@@ -765,41 +876,69 @@
       toggle.focus();
     }
 
-    toggle.addEventListener("click", openDrawer);
+    toggle.addEventListener("click", openDrawer, { signal });
     drawer.querySelectorAll("[data-drawer-close]").forEach(function (node) {
-      node.addEventListener("click", closeDrawer);
+      node.addEventListener("click", closeDrawer, { signal });
     });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && drawer.classList.contains("is-open"))
-        closeDrawer();
-    });
-    window
-      .matchMedia("(min-width: 990px)")
-      .addEventListener("change", function (e) {
+    document.addEventListener(
+      "keydown",
+      function (event) {
+        if (event.key === "Escape" && drawer.classList.contains("is-open"))
+          closeDrawer();
+      },
+      { signal },
+    );
+    window.matchMedia("(min-width: 990px)").addEventListener(
+      "change",
+      function (e) {
         if (e.matches && drawer.classList.contains("is-open")) closeDrawer();
-      });
+      },
+      { signal },
+    );
   }
+
+  let controller = null;
+  let menu = null;
 
   function init() {
     const header = document.querySelector("[data-mega-header]");
-    if (!header || header.dataset.megaReady) return;
-    header.dataset.megaReady = "true";
+    const openId = menu ? menu.currentId() : null;
+    if (controller) controller.abort();
+    controller = null;
+    menu = null;
+    if (!header) return;
 
+    readConfig(header);
     const data = readData();
-    if (!data) return;
-    const maxDepth = Number(header.dataset.maxDepth) || 8;
-
     const navList = header.querySelector("[data-mega-nav]");
     const drawerCols = document.querySelector("[data-mm-drawer]");
-    const footerText = header.dataset.footerText || "";
-    if (navList) buildDesktop(navList, data, maxDepth, footerText);
-    if (drawerCols) buildMobile(drawerCols, data, maxDepth);
+    if (navList) navList.textContent = "";
+    if (drawerCols) drawerCols.textContent = "";
+    if (!data || !data.length) return;
 
-    initMegaMenu(header);
+    controller = new AbortController();
+    const signal = controller.signal;
+
+    if (navList) buildDesktop(navList, data, config.maxDepth);
+    if (drawerCols) buildMobile(drawerCols, data, config.maxDepth);
+
+    menu = initMegaMenu(header, signal);
     const drawer = document.querySelector("[data-drawer]");
     const toggle = document.querySelector("[data-drawer-open]");
     if (drawer && toggle && drawerCols)
-      initDrawer(drawer, toggle, initDrill(drawerCols));
+      initDrawer(drawer, toggle, initDrill(drawerCols), signal);
+
+    if (openId && window.Shopify && Shopify.designMode) menu.openMenu(openId);
+  }
+
+  function menuSectionOf(target) {
+    if (!target || !target.querySelector) return null;
+    if (target.matches("[data-mm-menu]")) return target;
+    return target.querySelector("[data-mm-menu]") || target.closest("[data-mm-menu]");
+  }
+
+  function later(fn) {
+    setTimeout(fn, 0);
   }
 
   if (document.readyState === "loading") {
@@ -807,5 +946,31 @@
   } else {
     init();
   }
+
   document.addEventListener("shopify:section:load", init);
+  document.addEventListener("shopify:section:reorder", init);
+  document.addEventListener("shopify:section:unload", function () {
+    later(init);
+  });
+
+  document.addEventListener("shopify:section:select", function (event) {
+    const section = menuSectionOf(event.target);
+    if (!section) return;
+    later(function () {
+      if (menu) menu.openMenu(section.dataset.id);
+    });
+  });
+
+  document.addEventListener("shopify:section:deselect", function (event) {
+    if (menuSectionOf(event.target) && menu) menu.close();
+  });
+
+  document.addEventListener("shopify:block:select", function (event) {
+    const section = menuSectionOf(event.target);
+    if (!section) return;
+    const blockId = event.detail && event.detail.blockId;
+    later(function () {
+      if (menu) menu.openMenu(section.dataset.id, blockId);
+    });
+  });
 })();
